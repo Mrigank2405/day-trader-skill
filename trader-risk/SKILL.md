@@ -86,7 +86,7 @@ How the numbers work:
   understate the risk at 10:40 after the price ran up. An older price is not
   used, and it says so.
 - **Daily loss** counts the full max loss of every entry placed today, win or
-  lose, as trader-broker logged it. Three full-size trades use up a $150 day.
+  lose, as trader-broker logged it. Three full-size trades use up a ₹150 day.
 - **The window** is IST, worked out in the tool (UTC+5:30, no
   daylight saving), never from the computer's clock zone. Weekends and NSE
   holidays are closed.
@@ -120,15 +120,15 @@ not at the broker, a price too old to use, an early close today.
 ## Example: the reel
 
 The TSLA bracket from trader-budget at 10:00 AM on Monday 2026-10-19, on a
-fresh $5,000 paper account with the example config:
+fresh ₹5,000 paper account with the example config:
 
 ```
 PASS  #1 buy TSLA 8 shares, entry
           entry 364.18 (the plan's entry), stop 358.32, target 370.04: risk 5.86 a share
-          max loss $46.88 (limit $50), reward:risk 1.00 (min 1)
-          today before this: 0 of 3 trades, $0 of $150 daily loss
+          max loss ₹46.88 (limit ₹50), reward:risk 1.00 (min 1)
+          today before this: 0 of 3 trades, ₹0 of ₹150 daily loss
 
-1 passed, 0 blocked at 2026-10-19 10:00 IST. Cash after the passed orders: $2,086.56 (paper account).
+1 passed, 0 blocked at 2026-10-19 10:00 IST. Cash after the passed orders: ₹2,086.56 (paper account).
 ```
 
 One more share and it is blocked:
@@ -136,13 +136,13 @@ One more share and it is blocked:
 ```
 BLOCK #1 buy TSLA 9 shares, entry
           entry 364.18 (the plan's entry), stop 358.32, target 370.04: risk 5.86 a share
-          max loss $52.74 (limit $50), reward:risk 1.00 (min 1)
-          today before this: 0 of 3 trades, $0 of $150 daily loss
-        - loss: 9 shares x 5.86 risk a share = $52.74 at the stop, over your $50 max loss per trade
+          max loss ₹52.74 (limit ₹50), reward:risk 1.00 (min 1)
+          today before this: 0 of 3 trades, ₹0 of ₹150 daily loss
+        - loss: 9 shares x 5.86 risk a share = ₹52.74 at the stop, over your ₹50 max loss per trade
 ```
 
 The same 8 shares checked at 10:40 with the real 10:37 quote (366.48) in
-`trader/prices.json` are blocked twice: 8 x 8.16 = $65.28 at the stop, and
+`trader/prices.json` are blocked twice: 8 x 8.16 = ₹65.28 at the stop, and
 reward:risk 0.44. At 9:25 they are blocked by the window (no new entries
 before 9:30). The 3:15 PM sell that closes the position passes, even though
 it is after the 3:30 entry cutoff: it is an exit.
